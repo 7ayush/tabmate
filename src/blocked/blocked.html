@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Site blocked</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../ui/theme.css"></head>
+<body class="blocked">
+<main class="blocked-card">
+  <div class="blocked-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+  <h1>Blocked by TabMate</h1>
+  <p><span class="blocked-domain" id="d"></span> <span id="why" class="muted"></span></p>
+  <div id="friction" hidden>
+    <p id="wait" role="status">Pass available in <span class="countdown" id="count">10</span>s</p>
+    <p id="pass" class="row" style="justify-content:center" hidden><button id="p5" class="btn-primary">Continue for 5 min</button><button id="p15">Continue for 15 min</button></p>
+    <p id="err" class="error" role="alert"></p>
+  </div>
+</main>
+<script type="module" src="blocked.js"></script>
+</body></html>

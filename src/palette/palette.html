@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TabMate palette</title>
+<link rel="stylesheet" href="../ui/theme.css"></head>
+<body class="palette">
+<div class="palette-search">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <input id="q" placeholder="Search tabs or type a command" aria-label="Search tabs or commands" role="combobox" aria-controls="list" aria-expanded="true" autofocus autocomplete="off">
+</div>
+<ul id="list" class="palette-list" role="listbox" aria-label="Results"></ul>
+<div class="palette-hints"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+<script type="module" src="palette.js"></script></body></html>

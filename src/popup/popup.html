@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TabMate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../ui/theme.css"></head>
+<body class="popup">
+<header class="popup-header">
+  <img src="../../icons/icon48.png" alt="">
+  <h1>TabMate</h1>
+  <label class="sr-only" for="scope" style="position:absolute;left:-9999px">Scope</label>
+  <select id="scope" title="Scope"><option value="current">Current window</option><option value="all">All windows</option></select>
+</header>
+
+<div id="hint" class="hint" role="note" hidden>
+  <span class="grow">New: more tools live in the <a href="#" >full dashboard</a> (limits, schedules, charts).</span>
+  <button class="btn-sm hint-ok" aria-label="Dismiss hint">Got it</button>
+</div>
+
+<section class="card" aria-labelledby="h-tidy">
+  <h2 class="card-title" id="h-tidy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Tidy tabs</h2>
+  <div class="row"><button id="dedupe" class="btn btn-primary grow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>Close duplicates</button></div>
+  <div class="row" role="group" aria-label="Sort tabs by">
+    <small>Sort by</small>
+    <button data-sort="domain">Domain</button><button data-sort="recency">Recency</button><button data-sort="title">Title</button>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-focus">
+  <h2 class="card-title" id="h-focus"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Focus timer</h2>
+  <div class="row">
+    <button class="btn-primary" data-pomo="25/5">25 / 5</button><button data-pomo="50/10">50 / 10</button><button id="pomoStop" class="btn-danger">Stop</button>
+    <span id="pomoState" class="timer-state" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-block">
+  <h2 class="card-title" id="h-block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Block site</h2>
+  <div class="row"><input id="domain" placeholder="example.com" aria-label="Domain to block"><button id="add" class="btn-primary">Block</button></div>
+  <ul id="rules" class="list"></ul>
+</section>
+
+<section class="card" aria-labelledby="h-ws">
+  <h2 class="card-title" id="h-ws"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Workspaces</h2>
+  <div class="row"><button id="stash">Stash &amp; clear tabs</button></div>
+  <ul id="ws" class="list"></ul>
+</section>
+
+<section class="card" id="more" aria-labelledby="h-more">
+  <h2 class="card-title" id="h-more"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More features</h2>
+  <ul id="moreList" class="more-list"></ul>
+  <div class="row"><button id="openDash" class="btn-primary grow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open full dashboard</button></div>
+</section>
+
+<footer class="popup-footer">
+  <a href="../review/review.html" target="_blank">Review stale tabs</a>
+  <a href="#" id="dash">Dashboard</a>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastText" class="grow"></span><button id="undo">Undo</button></div>
+<script type="module" src="popup.js"></script>
+</body></html>

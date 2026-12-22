@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TabMate Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../ui/theme.css"></head>
+<body class="options">
+<nav class="sidebar" aria-label="Dashboard sections">
+  <div class="brand"><img src="../../icons/icon48.png" alt="">TabMate</div>
+  <a href="#screen-time" aria-current="true">Screen time</a>
+  <a href="#settings">Settings</a>
+  <a href="#blocked">Blocked sites</a>
+  <a href="#limits">Daily limits</a>
+  <a href="#schedules-section">Schedules</a>
+  <a href="#workspaces">Workspaces</a>
+  <a href="#pomodoro">Pomodoro</a>
+  <a href="#stale">Stale tabs</a>
+</nav>
+<main>
+<section id="screen-time" aria-labelledby="h-st">
+  <h2 id="h-st">Screen time</h2>
+  <div class="card"><h3>Last 7 days</h3><div id="chartDaily" class="chart"></div></div>
+  <div class="card"><h3>Last 12 weeks</h3><div id="chartWeekly" class="chart"></div></div>
+  <div class="card"><h3>Today</h3><ul id="today" class="list table"></ul></div>
+</section>
+
+<section id="settings" aria-labelledby="h-set">
+  <h2 id="h-set">Settings</h2>
+  <div class="card stack">
+    <label class="field">Dedupe mode <select id="dedupeMode"><option value="standard">Standard</option><option value="strict">Strict (exact URL)</option></select></label>
+    <label class="switch"><input type="checkbox" id="autoDedupeRealtime"> Auto-dedupe in real time</label>
+  </div>
+</section>
+
+<section id="blocked" aria-labelledby="h-bl">
+  <h2 id="h-bl">Blocked sites</h2>
+  <div class="card">
+    <div class="row"><input id="domain" class="grow" placeholder="example.com" aria-label="Domain to block"><button id="add" class="btn-primary">Block</button></div>
+    <ul id="rules" class="list table"></ul>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="h-lim">
+  <h2 id="h-lim">Daily limits</h2>
+  <div class="card">
+    <div class="row">
+      <input id="qPattern" class="grow" placeholder="youtube.com or youtube.com/shorts" aria-label="Site or path">
+      <select id="qMode" aria-label="Mode"><option value="quota">Daily limit</option><option value="friction">Friction (10s wait)</option></select>
+      <input id="qMinutes" type="number" min="1" value="30" style="width:5em" aria-label="Minutes"> <span class="muted">min</span>
+      <button id="qAdd" class="btn-primary">Add</button>
+    </div>
+    <ul id="quotas" class="list table"></ul>
+  </div>
+</section>
+
+<section id="schedules-section" aria-labelledby="h-sch">
+  <h2 id="h-sch">Schedules</h2>
+  <div class="card">
+    <fieldset class="stack">
+      <legend>New / edit schedule</legend>
+      <input id="sName" placeholder="Name" aria-label="Schedule name">
+      <div id="sDays" class="row" role="group" aria-label="Days"></div>
+      <label class="field">Windows <input id="sWindows" value="09:00-17:00"><small>24h, comma separated. End before start means overnight.</small></label>
+      <label class="field">Sites <input id="sDomains" placeholder="a.com, b.com"></label>
+      <label class="switch"><input type="checkbox" id="sStrict"> Strict (60s cooldown before it can be changed while active)</label>
+      <div class="row"><button id="sSave" class="btn-primary">Save schedule</button><span id="sMsg" class="muted" role="status"></span></div>
+    </fieldset>
+  </div>
+  <div class="card"><ul id="schedules" class="list table"></ul></div>
+</section>
+
+<section id="workspaces" aria-labelledby="h-ws">
+  <h2 id="h-ws">Workspaces and backups</h2>
+  <div class="card"><h3>Workspaces</h3><ul id="wsList" class="list table"></ul></div>
+  <div class="card"><h3>Auto backups</h3><ul id="bkList" class="list table"></ul></div>
+</section>
+
+<section id="pomodoro" aria-labelledby="h-pomo">
+  <h2 id="h-pomo">Pomodoro</h2>
+  <div class="card"><div class="row">
+    <button class="btn-primary" data-pomo="25/5">25 / 5</button><button data-pomo="50/10">50 / 10</button><button id="pomoStop" class="btn-danger">Stop</button>
+    <span id="pomoState" class="timer-state" role="status" aria-live="polite"></span>
+  </div></div>
+</section>
+
+<section id="stale" aria-labelledby="h-stale">
+  <h2 id="h-stale">Stale tabs</h2>
+  <div class="card"><p class="muted">Tabs untouched for a long time can be reviewed and archived.</p>
+    <div class="row"><a class="btn btn-primary" href="../review/review.html">Review stale tabs</a></div></div>
+</section>
+</main>
+<script type="module" src="options.js"></script>
+<script type="module" src="nav.js"></script>
+<script type="module" src="extra.js"></script>
+</body></html>
